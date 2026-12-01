@@ -1,0 +1,17 @@
+# Visual Studio / .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+Debug/
+Release/
+artifacts/
+
+# Screenshots produced by scripts/shoot.ps1 during QA loops
+shots/
+*.shot.png
+
+# OS noise
+Thumbs.db
+.DS_Store
