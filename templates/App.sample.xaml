@@ -1,0 +1,32 @@
+<!-- design-taste-wpf — App.xaml sample.
+     Merge order matters: Tokens, then optional Dark overrides, then Styles.
+     Optional base-theme options are commented below. -->
+<Application x:Class="YourApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!-- Optional: .NET 9+ built-in Fluent theme (gives Mica backdrop,
+                     modern base controls). Keep tokens AFTER it so they win.
+                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.xaml" />
+                -->
+
+                <!-- Optional instead (net8 / .NET Framework 4.8): the open-source
+                     WPF-UI library (NuGet: WPF-UI 4.x — supports net8+ AND
+                     net462+, gives Mica/Acrylic window backdrops) or ModernWpf.
+                     Tokens still layer on top; merge them LAST. -->
+
+                <ResourceDictionary Source="Tokens.xaml" />
+                <!-- Runtime dark mode: swap this dictionary in/out, or merge it
+                     last when the user picked dark. All page refs are DynamicResource.
+                <ResourceDictionary Source="Tokens.Dark.xaml" />
+                -->
+                <ResourceDictionary Source="Styles.xaml" />
+
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,117 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================ -->
+    <!-- design-taste-wpf — LIGHT token layer (single source of truth) -->
+    <!-- Pages reference these by DynamicResource; never inline a hex.  -->
+    <!-- ============================================================ -->
+
+    <!-- Color / neutral ramp -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="LayerBackgroundBrush" Color="#FBFBFB" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="#C9C9C9" />
+    <SolidColorBrush x:Key="ControlBorderHoverBrush" Color="#9A9A9A" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#636363" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="#A0A0A0" />
+    <SolidColorBrush x:Key="SubtleHoverFillBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="SubtlePressedFillBrush" Color="#19000000" />
+
+    <!-- Color / accent + semantic -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#005FB8" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#1A6CC0" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#2F7CC9" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#1F005FB8" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#9D5D00" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="FocusVisualBrush" Color="#1B1B1B" />
+
+    <!-- Typography — fallback chains: Segoe UI Variable exists on Win11+,
+         Segoe UI covers Win10/8.1 and .NET Framework 4.8 era machines. -->
+    <FontFamily x:Key="FontFamilyDisplay">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="FontFamilyText">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="FontFamilyMono">Cascadia Mono, Consolas</FontFamily>
+
+    <Style x:Key="CaptionTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyText}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
+    </Style>
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyText}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="BodyStrongTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="BodyLargeTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextStyle}">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="LineHeight" Value="24" />
+    </Style>
+    <Style x:Key="SubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyDisplay}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="LineHeight" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyDisplay}" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="LineHeight" Value="36" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style x:Key="DisplayTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamilyDisplay}" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="LineHeight" Value="52" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Spacing (4px grid) -->
+    <Thickness x:Key="SpacingXSThickness">4</Thickness>
+    <Thickness x:Key="SpacingSThickness">8</Thickness>
+    <Thickness x:Key="SpacingMThickness">12</Thickness>
+    <Thickness x:Key="SpacingLThickness">16</Thickness>
+    <Thickness x:Key="SpacingXLThickness">24</Thickness>
+    <Thickness x:Key="SpacingXXLThickness">32</Thickness>
+    <Thickness x:Key="SpacingXXXLThickness">48</Thickness>
+    <Thickness x:Key="PagePaddingThickness">24</Thickness>
+    <Thickness x:Key="ButtonPaddingThickness">11,5,11,6</Thickness>
+    <Thickness x:Key="TextBoxPaddingThickness">10,5,6,6</Thickness>
+
+    <!-- Sizes are baked into Styles.xaml (control 32, compact 24, hit 40,
+         nav 40, grid row 32, icon 16/20). Page XAML gets them through styles,
+         never as raw numbers; if a bare number is unavoidable take it from
+         references/tokens.md. No sys:Double resources on purpose: the
+         xmlns:sys assembly (mscorlib vs System.Runtime) differs between
+         .NET Framework 4.8 and .NET 8+ — a known cross-framework XAML trap. -->
+
+    <!-- Shape -->
+    <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="PanelCornerRadius">12</CornerRadius>
+    <Thickness x:Key="ControlBorderThickness">1</Thickness>
+
+    <!-- Elevation: the one shadow token -->
+    <DropShadowEffect x:Key="CardShadow" BlurRadius="8" ShadowDepth="1"
+                      Direction="270" Opacity="0.12" Color="#000000" />
+
+    <!-- Motion -->
+    <Duration x:Key="DurationFast">0:0:0.167</Duration>
+    <Duration x:Key="DurationNormal">0:0:0.250</Duration>
+    <Duration x:Key="DurationSlow">0:0:0.358</Duration>
+    <CubicEase x:Key="EaseOutCubic" EasingMode="EaseOut" />
+
+</ResourceDictionary>
